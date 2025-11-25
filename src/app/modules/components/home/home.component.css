@@ -1,0 +1,72 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif; 
+}
+
+.home-container {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+img{
+  width: 100%;
+}
+
+.main-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 20px;
+}
+
+.ranger-img {
+    max-width: 80%; 
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.welcome-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -70%); 
+    background-color: rgba(255, 255, 255, 0.5); 
+    padding: 25px;
+    border-radius: 4px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    width: 320px;
+    text-align: left; 
+    z-index: 10;
+    backdrop-filter: blur(4px); 
+    border: 1px solid rgba(146, 145, 145, 0.9);
+}
+
+.welcome-card h4 {
+    color: #000000;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.welcome-card hr {
+    border: 0;
+    height: 1px;
+    background: #ccc;
+    margin-bottom: 15px;
+}
+
+.welcome-card p {
+    color: #0079C1; 
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+

@@ -1,0 +1,137 @@
+<div class="dashboard-wrapper">
+  
+  <header class="page-header">
+    <h1>Dashboard FORD</h1>
+  </header>
+
+  <section class="top-panel">
+    
+    <div class="control-card">
+      <label>Selecione o Veículo</label>
+      <div class="select-wrapper">
+        <select 
+            [(ngModel)]="selectedVehicleId" 
+            (ngModelChange)="onVehicleChange()"
+            [disabled]="vehicleModels.length === 0">
+          
+          <option [ngValue]="null" *ngIf="vehicleModels.length === 0">Carregando...</option>
+          
+          <option *ngFor="let v of vehicleModels" [ngValue]="v.id">
+            {{ v.vehicle }}
+          </option>
+
+        </select>
+        <i class="bi bi-chevron-down custom-arrow"></i>
+      </div>
+    </div>
+
+    <div class="kpi-container">
+      <div class="kpi-card">
+        <span class="kpi-label">Total de Vendas</span>
+        <div class="kpi-value">{{ (selectedVehicle?.volumetotal || 0) | number }}</div>
+        <span class="kpi-unit">unid.</span>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-label">Conectados</span>
+        <div class="kpi-value highlight">{{ (selectedVehicle?.connected || 0) | number }}</div>
+        <span class="kpi-unit">unid.</span>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-label">Update Software</span>
+        <div class="kpi-value">{{ (selectedVehicle?.softwareUpdates || 0) | number }}</div>
+        <span class="kpi-unit">unid.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero-vehicle">
+    <div class="vehicle-image-container" *ngIf="selectedVehicle?.img">
+      <img [src]="selectedVehicle?.img" 
+           [alt]="selectedVehicle?.vehicle" 
+           class="fade-in vehicle-img" 
+           onerror="this.src='assets/placeholder.png'" /> 
+       <div class="vehicle-shadow"></div>
+    </div>
+    <div *ngIf="!selectedVehicle" class="no-vehicle-msg">
+        <p>Aguardando seleção...</p>
+    </div>
+  </section>
+
+  <section class="telemetry-section">
+    
+    <div class="search-bar-container">
+      <div class="search-input-group">
+        <input 
+          type="text" 
+          placeholder="Pesquisar por Código VIN..." 
+          [ngModel]="searchedVin" 
+          (ngModelChange)="onInputVin($event)" 
+        />
+        <button (click)="onSearchButton()">
+          Buscar
+        </button>
+      </div>
+      <span class="error-badge fade-in" *ngIf="errorMessage">{{ errorMessage }}</span>
+    </div>
+
+    <div class="table-card">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Código - VIN</th>
+              <th>Odômetro</th>
+              <th>Nível de Combustível</th>
+              <th>Status</th>
+              <th>Lat.</th>
+              <th>Long.</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr *ngIf="isLoading || isSearching">
+              <td colspan="6" class="loading-cell">
+                Processando...
+              </td>
+            </tr>
+
+            <tr class="data-row fade-in" *ngIf="vehicleData && !isSearching">
+              <td class="vin-cell">{{ vehicleData.vin }}</td>
+              <td>{{ vehicleData.odometro | number }} Km</td>
+              <td>
+                <div class="fuel-display">
+                  <div class="fuel-bar">
+                    <div [style.width.%]="vehicleData.nivelCombustivel"
+                         [class.low-fuel]="vehicleData.nivelCombustivel < 20"
+                         class="fuel-fill">
+                    </div>
+                  </div>
+                  <span>{{ vehicleData.nivelCombustivel }}%</span>
+                </div>
+              </td>
+              <td>
+                <span class="status-badge" 
+                      [class.on]="vehicleData.status === 'on'" 
+                      [class.off]="vehicleData.status === 'off'">
+                  {{ vehicleData.status | uppercase }}
+                </span>
+              </td>
+              <td>{{ vehicleData.lat }}</td>
+              <td>{{ vehicleData.long }}</td>
+            </tr>
+
+            <tr *ngIf="!vehicleData && !isLoading && !isSearching">
+              <td colspan="6" class="empty-state">
+                Nenhum dado exibido. Pesquise um VIN acima.
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+</div>

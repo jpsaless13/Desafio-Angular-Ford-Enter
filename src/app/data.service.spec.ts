@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { DataService } from './data.service';
+import { DataService } from './modules/services/api.service';
 
 describe('DataService', () => {
   let service: DataService;

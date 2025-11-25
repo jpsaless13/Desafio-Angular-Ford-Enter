@@ -1,0 +1,26 @@
+<header class="header-container">
+  <button class="hamburger-menu" (click)="toggleSidebar()">
+    <i class="bi bi-list"></i>
+  </button>
+
+  <div class="header-user">
+    <span>AD</span>
+    <a (click)="logout()"title="logout icons"> <img src="/img/logout.png" alt="logout" title="sair"></a>
+  </div>
+ 
+</header>
+
+<div class="sidebar" [class.visible]="sidebar">
+  <img src="/img/ford.png" alt="Logo Ford" class="logo-sidebar" />
+  <a routerLink="/home" class="nav-link" routerLinkActive="active">Home</a>
+  <a routerLink="/dashboard" class="nav-link" routerLinkActive="active">Dashboard</a>
+  <a (click)="logout()" routerLink="/login" class="nav-link logout">Logout</a>
+</div>
+
+@if (sidebar) {
+<div class="overlay" (click)="toggleSidebar()"></div>
+}
+
+<div class="container">
+  <router-outlet></router-outlet>
+</div>

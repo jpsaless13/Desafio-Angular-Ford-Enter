@@ -1,0 +1,50 @@
+<div class="login-container">
+    <div class="login-image">
+        <img src="./img/ranger.png" alt="Ford Ranger">
+    </div>
+
+    <div class="login-form">
+        <div class="form-content">
+            <div class="logo-ford">
+                <img src="./img/ford.png" alt="Logo da Ford">
+            </div>
+
+            <h2>Bem-vindo</h2>
+            <p class="subtitle">Insira suas credenciais para continuar</p>
+
+            <form id="loginform" (ngSubmit)="login()">
+                
+                <div class="input-group">
+                    <label for="username">Usuário</label>
+                    <input type="text" id="username" placeholder="Ex: usuario@ford.com" required [(ngModel)]="username" name="username">
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" placeholder="Sua senha" required [(ngModel)]="password" name="password">
+                </div>
+
+                <div class="form-actions">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+                        <label class="form-check-label" for="switchCheckDefault">Lembrar-me</label>
+                    </div>
+                </div>
+
+                @if (errorMessage) {
+                <div class="error-message">
+                    {{ errorMessage }}
+                </div>
+                }
+                
+                <button type="submit" [disabled]="isLoading">
+                    {{ isLoading ? 'Entrando...' : 'Entrar' }}
+                </button>
+            </form>
+        </div>
+        
+        <div class="footer-text">
+            © Ford Motor Company
+        </div>
+    </div>
+</div>
