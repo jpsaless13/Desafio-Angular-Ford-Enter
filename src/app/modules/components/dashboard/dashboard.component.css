@@ -1,3 +1,6 @@
+*{
+  box-sizing: border-box;
+}
 :host {
 
   --ford-blue: #003478;

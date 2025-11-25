@@ -1,3 +1,9 @@
+:host { 
+    margin: 0; 
+    padding: 0; 
+    overflow-x: hidden; 
+    min-height: 100vh;
+}
 :root {
   --primary-blue: #003478;
   --white-bg: #ffffff;
@@ -79,7 +85,7 @@
   left: 0;
   width: 260px;
   height: 100vh;
-  background-color: var(--white-bg);
+  background: #fff;
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -166,14 +172,12 @@ a {
 }
 
 .container {
-  margin-top: 70px;
+  margin-top: 100px;
   padding-top: var(--header-height);
-  min-height: 90vh;
+  min-height: calc(90vh - 80px);
   width: 100%;
   background-color: var(--bg-color);
-
   display: flex;
   justify-content: center;
-
-  align-items: flex-start;
+  align-items: center;
 }

@@ -47,7 +47,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
   onInputVin(value: string): void {
     this.searchedVin = value;
     this.searchSubject.next(value);
-
   }
 
   onSearchButton(): void {

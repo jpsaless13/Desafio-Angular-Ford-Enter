@@ -1,21 +1,19 @@
 <div class="dashboard-wrapper">
-  
+
   <header class="page-header">
     <h1>Dashboard FORD</h1>
   </header>
 
   <section class="top-panel">
-    
+
     <div class="control-card">
       <label>Selecione o Veículo</label>
       <div class="select-wrapper">
-        <select 
-            [(ngModel)]="selectedVehicleId" 
-            (ngModelChange)="onVehicleChange()"
-            [disabled]="vehicleModels.length === 0">
-          
+        <select [(ngModel)]="selectedVehicleId" (ngModelChange)="onVehicleChange()"
+          [disabled]="vehicleModels.length === 0">
+
           <option [ngValue]="null" *ngIf="vehicleModels.length === 0">Carregando...</option>
-          
+
           <option *ngFor="let v of vehicleModels" [ngValue]="v.id">
             {{ v.vehicle }}
           </option>
@@ -48,27 +46,21 @@
 
   <section class="hero-vehicle">
     <div class="vehicle-image-container" *ngIf="selectedVehicle?.img">
-      <img [src]="selectedVehicle?.img" 
-           [alt]="selectedVehicle?.vehicle" 
-           class="fade-in vehicle-img" 
-           onerror="this.src='assets/placeholder.png'" /> 
-       <div class="vehicle-shadow"></div>
+      <img [src]="selectedVehicle?.img" [alt]="selectedVehicle?.vehicle" class="fade-in vehicle-img"
+        onerror="this.src='assets/placeholder.png'" />
+      <div class="vehicle-shadow"></div>
     </div>
     <div *ngIf="!selectedVehicle" class="no-vehicle-msg">
-        <p>Aguardando seleção...</p>
+      <p>Aguardando seleção...</p>
     </div>
   </section>
 
   <section class="telemetry-section">
-    
+
     <div class="search-bar-container">
       <div class="search-input-group">
-        <input 
-          type="text" 
-          placeholder="Pesquisar por Código VIN..." 
-          [ngModel]="searchedVin" 
-          (ngModelChange)="onInputVin($event)" 
-        />
+        <input type="text" placeholder="Pesquisar por Código VIN..." [ngModel]="searchedVin"
+          (ngModelChange)="onInputVin($event)" />
         <button (click)="onSearchButton()">
           Buscar
         </button>
@@ -90,7 +82,7 @@
             </tr>
           </thead>
           <tbody>
-            
+
             <tr *ngIf="isLoading || isSearching">
               <td colspan="6" class="loading-cell">
                 Processando...
@@ -104,17 +96,15 @@
                 <div class="fuel-display">
                   <div class="fuel-bar">
                     <div [style.width.%]="vehicleData.nivelCombustivel"
-                         [class.low-fuel]="vehicleData.nivelCombustivel < 20"
-                         class="fuel-fill">
+                      [class.low-fuel]="vehicleData.nivelCombustivel < 20" class="fuel-fill">
                     </div>
                   </div>
                   <span>{{ vehicleData.nivelCombustivel }}%</span>
                 </div>
               </td>
               <td>
-                <span class="status-badge" 
-                      [class.on]="vehicleData.status === 'on'" 
-                      [class.off]="vehicleData.status === 'off'">
+                <span class="status-badge" [class.on]="vehicleData.status === 'on'"
+                  [class.off]="vehicleData.status === 'off'">
                   {{ vehicleData.status | uppercase }}
                 </span>
               </td>

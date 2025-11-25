@@ -3,30 +3,22 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'Segoe UI', sans-serif; 
+    overflow: hidden;
 }
 
 .home-container {
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
 }
 
 img{
   width: 100%;
 }
 
-.main-content {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    padding: 20px;
-}
-
 .ranger-img {
-    max-width: 80%; 
+    max-width: 100%; 
     height: auto;
     display: block;
     object-fit: contain;
