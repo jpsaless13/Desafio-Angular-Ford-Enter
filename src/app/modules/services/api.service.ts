@@ -1,8 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
-
-// Importar as interfaces corretas
 import { VehicleModel } from '../interfaces/vehicle-model.interface';
 import { VehicleData } from '../interfaces/vehicle-data.interface';
 import { API_URL } from '../tokens/api-url.tokens';

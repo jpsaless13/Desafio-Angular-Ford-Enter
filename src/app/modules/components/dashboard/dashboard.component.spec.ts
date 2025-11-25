@@ -7,7 +7,6 @@ describe('DashboardComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      // Importe o componente standalone
       imports: [DashboardComponent] 
     })
     .compileComponents();
